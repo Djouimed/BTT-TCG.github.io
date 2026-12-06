@@ -127,7 +127,7 @@ const CD={bi:12*H,we:168*H,h:H,d:24*H,w:168*H},TN=['Commun','Rare','Épique','My
 const slots=p=>p.s.flatMap((n,i)=>Array(n).fill(i)),nb=p=>p.s.reduce((a,b)=>a+b,0),desc=p=>nb(p)+' cartes'+(p.s.length>1?' dont '+p.s.slice(1).map((n,i)=>n+' '+TN[i+1]+'+').join(', '):'');
 /* ===== ÉTAT ===== */
 const setSkip=v=>{skip=v;const b=$('#skip');if(b)b.textContent=v?'Arrêter':'Tout révéler'};
-const SB_URL='',SB_KEY='';let sb=null,U=null;
+const SB_URL='sb_publishable_J-JbtwxzEh23NgHhxzbkbw_5jOZUQ0R',SB_KEY='https://fojloaaqstumsrgjvrmt.supabase.co/rest/v1/';let sb=null,U=null;
 let S={col:{},coins:0,t:{},fav:{},packs:0,demo:false,mute:false,log:[]},cur='home',W=null,skip=false;
 try{S=Object.assign(S,JSON.parse(localStorage.btt2||'{}'))}catch(e){}
 const save=()=>{if(U){try{localStorage.bttf=JSON.stringify({fav:S.fav,mute:S.mute})}catch(e){}return}try{localStorage.btt2=JSON.stringify(S)}catch(e){}};
