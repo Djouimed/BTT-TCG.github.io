@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BTT TCG · Bon Toutou, mauvaises décisions</title>
-<meta name="theme-color" content="#050407"><link rel="icon" href="data:,">
+<meta name="theme-color" content="#050407"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="BTT TCG">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050407;--pn:#0e0c12;--pk:#ff2d8f;--gr:#8bff3f;--gold:#ffd54a;--cr:#f7f0ff;--C:#b8c0cc;--R:#4ade80;--E:#c084fc;--M:#fb923c;--S:#38bdf8;--G:#ffd54a;color-scheme:dark}
@@ -108,6 +108,20 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px}
 #gold p,#gold button{position:relative;animation:zoom .8s .8s both}
 #gold.shk{animation:shk .9s}#gold.out{animation:gout .55s ease-in forwards}@keyframes gout{to{opacity:0;transform:scale(1.35);filter:brightness(3)}}@keyframes shk{10%,50%,90%{transform:translate(-8px,4px)}30%,70%{transform:translate(8px,-4px)}}
 .flash{position:fixed;inset:0;z-index:80;background:#fff;pointer-events:none;opacity:0;animation:fo .7s ease-out forwards}@keyframes fo{20%{opacity:.85}100%{opacity:0}}
+
+/* mobile */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}body{overflow-x:clip;min-height:100dvh}
+input,select,textarea{font-size:16px}
+.btn,nav button,.mute{touch-action:manipulation;min-height:40px}
+.fil input,.fil select{min-width:0;max-width:100%;flex:1 1 150px}
+.ach{flex-wrap:wrap}.toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(max-width:600px){
+ .brand small{display:none}.brand b{font-size:18px}header{gap:8px;padding-left:12px;padding-right:12px}.coins{padding:6px 10px}
+ main{padding:14px 12px}.fil select,.fil input{flex:1 1 100%;width:100%}.btn.sm{padding:11px 16px}
+ .ring{right:0;width:88px;height:88px}.ring b{font-size:28px}.panel{padding:14px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:9px}.packs{grid-template-columns:1fr 1fr;gap:10px}.pcard{padding:14px 8px}.pcard .pack{width:90px}
+ .two{grid-template-columns:1fr}nav button{font-size:10.5px;letter-spacing:-.01em}
+}
 </style></head><body>
 <header><img class="logo" src="mascot.webp" alt=""><div class="brand"><b>BTT TCG</b><small>Bon Toutou, mauvaises décisions</small></div>
 <div class="coins" id="coins"></div><button class="mute" data-a="go" data-v="acc" id="acc">👤</button><button class="mute" data-a="mute" id="mute">🔊</button></header>
@@ -240,6 +254,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&
 document.addEventListener('pointermove',e=>{const t=e.target.closest('.tl');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.x)/r.width,y=(e.clientY-r.y)/r.height;t.style.setProperty('--rx',((.5-y)*22)+'deg');t.style.setProperty('--ry',((x-.5)*22)+'deg');t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%')});
 document.addEventListener('pointerout',e=>{const t=e.target.closest('.tl');if(t&&!t.contains(e.relatedTarget)){t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
 setInterval(()=>{document.querySelectorAll('[data-cd]').forEach(b=>{const l=left(b.dataset.cd);if(l>0)b.textContent=fmt(l);else if(b.disabled)go(cur)})},1000);
-document.querySelector('.logo').src=MS;$('#mute').textContent=S.mute?'🔇':'🔊';hud();go('home');initSB();
+document.querySelector('.logo').src=MS;$('#mute').textContent=S.mute?'🔇':'🔊';hud();go('home');initSB();try{if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')}catch(e){}
 
 </script></body></html>
