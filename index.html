@@ -238,6 +238,7 @@ html[data-gs=l] .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 /* cartes affichées en entier : aucun rognage des contours */
 .cf,.gc{border-radius:0!important}.cf img,.gc img.x,.cf>img{object-fit:contain!important;background:#000}
 .dc.f .bk{opacity:0;transition:opacity 0s .35s}
+#dk .cf>img{object-fit:fill!important}
 
 .hlw{text-align:center}.hlw .hlogo{margin:0 auto 8px}
 .hero h1{font-size:clamp(28px,5.2vw,62px)!important;line-height:.95}
@@ -627,7 +628,7 @@ async function open(k,mode='n'){const tkt=TKT;TKT=0;const A0=achDone();const p=P
  const cards=SR?SR.cards.map(n=>card(n-COLS[SETK].off)).sort((a,b)=>RK.indexOf(a[2])-RK.indexOf(b[2])||a[0]-b[0]):roll(p),fresh=cards.map(c=>!(S.col[c[0]]>0));cards.forEach(c=>{S.col[c[0]]=(S.col[c[0]]||0)+1;if(!DEMO)WISH.delete(c[0]+COLS[SETK].off)});S.packs++;S.log=cards.filter(c=>RK.indexOf(c[2])>2).map(c=>c[1]).concat(S.log).slice(0,8);save();hud();
  const ov=$('#ov');ov.className='on';skip=!!OP.auto;ov.innerHTML=`<button class="btn sm alt" id="skip" data-a="skip">Tout révéler</button><div class="pkw m-${mode}" id="pkw"><div class="pack" id="pk"><div class="burst"></div><div class="pk-f"></div><div class="pk-b"><img src="${MS}"><img class="clg" src="${COLS[SETK].logo}" alt=""><em>${p.n}</em></div></div></div><p id="hint">Touche le paquet pour l'ouvrir</p>`;
  if(OP.skip0){SND.tear()}else{await wait();if(mode=='e'){$('#pkw').classList.add('flip');await sleep(SP(650))}const pk=$('#pk');pk.classList.add('shake');await sleep(SP(550));SND.tear();pk.classList.add('tear');await sleep(SP(750))}
- ov.innerHTML=`<button class="btn sm alt" id="skip" data-a="skip">Tout révéler</button><div class="deck" id="dk">${cards.map((c,i)=>dc(c).replace('style="','style="z-index:'+(99-i)+';top:'+Math.min(i,8)*-2+'px;')).join('')}</div><p id="hint"></p>`;
+ ov.innerHTML=`<button class="btn sm alt" id="skip" data-a="skip">Tout révéler</button><div class="deck" id="dk">${cards.map((c,i)=>dc(c).replace('style="','style="z-index:'+(99-i)+';top:'+Math.min(i,8)*-2+'px;bottom:'+Math.min(i,8)*2+'px;')).join('')}</div><p id="hint"></p>`;
  setSkip(skip);const els=[...document.querySelectorAll('#dk .dc')],H=t=>$('#hint').textContent=t;
  for(let i=0;i<cards.length;i++){const c=cards[i],el=els[i];if(OP.blitz&&c[2]!='S'&&c[2]!='G'){el.classList.add('out');continue}H(`Carte ${i+1}/${cards.length} · touche pour révéler`);el.classList.add('cur');if(!skip)await wait();
   if(c[2]=='G'&&OP.gold)await goldShow();el.classList.add('f');SND[c[2]=='G'?'Gr':c[2]]();vib(c[2]);const r=el.getBoundingClientRect(),X=r.x+r.width/2,Y=r.y+r.height/2;
